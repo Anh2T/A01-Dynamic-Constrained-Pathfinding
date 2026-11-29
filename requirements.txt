@@ -1,0 +1,17 @@
+# Graph and routing
+osmnx
+networkx
+
+# Data processing
+numpy
+pandas
+
+# Visualization
+matplotlib
+folium
+
+# User interface
+streamlit
+
+# Testing
+pytest

@@ -59,8 +59,8 @@ A01-Dynamic-Constrained-Pathfinding/
 ├── tests/ # Kiểm thử chương trình  
 ├── experiments/ # Thực nghiệm thuật toán  
 ├── docs/ # Tài liệu và báo cáo  
-├── outputs/ # Kết quả đầu ra  
-├── scripts/ # Các script hỗ trợ  
+├── outputs/ # Lưu kết quả, bản đồ và hình ảnh  
+├── scripts/ # Chức các chương trình chạy từng giai đoạn  
 │  
 ├── README.md  
 ├── requirements.txt  

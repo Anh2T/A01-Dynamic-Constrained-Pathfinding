@@ -1,35 +1,17 @@
-# Đọc dữ liệu và kiểm tra quy mô đồ thị
-
-from pathlib import Path
+# Kiểm tra quy mô đồ thị
 from collections import Counter
 import networkx as nx
-import osmnx as ox
 
-
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-GRAPH_FILE = (PROJECT_ROOT / "data" / "raw" / "nt_road_network.graphml")
-
-# 1: Đọc dữ liệu
-def load_road_network() -> nx.MultiDiGraph:
-    if not GRAPH_FILE.exists():
-        raise FileNotFoundError(f"GraphML file not found: {GRAPH_FILE}")
-
-    graph = ox.io.load_graphml(filepath=GRAPH_FILE)
-
-    if not isinstance(graph, nx.MultiDiGraph):
-        raise TypeError("The loaded graph is not a MultiDiGraph")
-
-    return graph
-
+# 1: Phân tích thông tin cơ bản
 def analyze_basic_info(graph: nx.MultiDiGraph) -> None:
     print("\n========== THÔNG TIN CƠ BẢN VỀ ĐỒ THỊ ==========")
 
     print("Loại đồ thị:", type(graph).__name__)
-    print("Directed:", graph.is_directed())
-    print("Multigraph:", graph.is_multigraph())
+    print("Có hướng:", graph.is_directed())
+    print("Đa cạnh:", graph.is_multigraph())
 
-    print("Number of nodes:", graph.number_of_nodes())
-    print("Number of edges:", graph.number_of_edges())
+    print("Số nút:", graph.number_of_nodes())
+    print("Số cạnh:", graph.number_of_edges())
 
     print("Hệ toạ độ tham chiếu:", graph.graph.get("crs"))
 
@@ -141,7 +123,7 @@ def analyze_nodes(graph: nx.MultiDiGraph) -> None:
     print("Nút phân nhánh (3+ distinct neighbors):",
           len(branching_nodes))
 
-    print("Nodes without valid street_count:",
+    print("Số nút thiếu street_count hợp lệ:",
           missing_street_count)
 
     print("\nVí dụ điểm cuối:", endpoints[:10])
@@ -202,10 +184,7 @@ def analyze_osm_attributes(graph: nx.MultiDiGraph) -> None:
     for attribute in important_edge_attributes:
         count = edge_attribute_counts.get(attribute, 0)
 
-        print(
-            f"{attribute}: "
-            f"{count}/{graph.number_of_edges()}"
-        )
+        print(f"{attribute}: {count}/{graph.number_of_edges()}")
 
     # Thông kê các loại đường
     highway_counts = Counter()
@@ -224,28 +203,28 @@ def analyze_osm_attributes(graph: nx.MultiDiGraph) -> None:
         for highway_type in highway_values:
             highway_counts[str(highway_type)] += 1
 
-    print("\n--- HIGHWAY TYPES ---")
+    print("\n--- CÁC LOẠI ĐƯỜNG ---")
 
     for highway_type, count in highway_counts.most_common(15):
         print(f"{highway_type}: {count}")
 
     # Hiển thị ví dụ một nút
-    print("\n--- SAMPLE NODE ---")
+    print("\n--- NÚT MẪU ---")
 
     sample_node_id, sample_node_data = next(iter(graph.nodes(data=True)))
 
-    print("Node ID:", sample_node_id)
-    print("Node attributes:", sample_node_data)
+    print("ID Nút:", sample_node_id)
+    print("Thuộc tính nút:", sample_node_data)
 
     # Hiển thị ví dụ một cạnh
-    print("\n--- SAMPLE EDGE ---")
+    print("\n--- CẠNH MẪU ---")
 
     u, v, key, edge_data = next(iter(graph.edges(keys=True, data=True)))
 
-    print("From node:", u)
-    print("To node:", v)
-    print("Edge key:", key)
-    print("Edge attributes:", edge_data)
+    print("Từ nút:", u)
+    print("Đến nút:", v)
+    print("Khoá cạnh:", key)
+    print("Thuộc tính cạnh:", edge_data)
 
     print("=" * 50)
 

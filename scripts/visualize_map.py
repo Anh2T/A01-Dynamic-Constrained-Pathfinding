@@ -1,6 +1,6 @@
-import osmnx as ox
 from config.paths import PROCESSED_GRAPH_FILE, ROAD_NETWORK_MAP_FILE, ensure_project_directories
 from src.route_planner.visualization.graph_plotter import plot_road_network
+from src.route_planner.graph.osm_loader import load_graph
 
 def main():
     print("========== TRỰC QUAN HÓA MẠNG GIAO THÔNG ==========")
@@ -15,7 +15,7 @@ def main():
     # Đọc dữ liệu đã tiền xử lý
     print("\nĐang đọc dữ liệu mạng giao thông...")
 
-    graph = ox.io.load_graphml(filepath=PROCESSED_GRAPH_FILE)
+    graph = load_graph(PROCESSED_GRAPH_FILE)
 
     print("Đọc dữ liệu thành công.")
 

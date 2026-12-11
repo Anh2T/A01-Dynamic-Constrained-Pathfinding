@@ -10,7 +10,7 @@ from config.settings import HIGHWAY_SPEEDS_KPH, FALLBACK_SPEED_KPH
 def validate_road_network(graph: nx.MultiDiGraph) -> None:
     # Kiểm tra dữ liệu đầu vào
     if not isinstance(graph, nx.MultiDiGraph):
-        raise TypeError("Đồ thị đầu vào phải và MultiDiGraph")
+        raise TypeError("Đồ thị đầu vào phải là MultiDiGraph")
     if graph.number_of_edges() == 0:
         raise ValueError("Đồ thị không có cạnh giao thông")
 

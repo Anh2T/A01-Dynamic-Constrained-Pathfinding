@@ -36,7 +36,7 @@ def plot_road_network(graph: nx.MultiDiGraph, output_file: Path) -> Path:
     )
 
     # Thêm tiêu đề bản đồ
-    ax.set_title("ROAD NETWORK - NHA TRANG", fontsize=16, pad=16)
+    ax.set_title("MẠNG LƯỚI GIAO THÔNG NHA TRANG", fontsize=16, pad=16)
 
     # Lưu hình ảnh
     fig.savefig(output_file, dpi=GRAPH_DPI, bbox_inches="tight")

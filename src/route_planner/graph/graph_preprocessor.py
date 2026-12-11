@@ -85,10 +85,10 @@ def validate_edges(graph: nx.MultiDiGraph) -> dict:
     short_edges = []
 
     for u, v, key, attributes in graph.edges(keys=True, data=True):
-        missing_attributes = [attribute for attribute in required_attributes if attribute not in attribute]
+        missing_attributes = [attribute for attribute in required_attributes if attribute not in attributes or attributes[attribute] is None]
 
         if missing_attributes:
-            invalid_edges.append(u, v, key, missing_attributes)
+            invalid_edges.append((u, v, key, missing_attributes))
             continue
 
         length = attributes["length"]
@@ -131,7 +131,6 @@ def validate_edges(graph: nx.MultiDiGraph) -> dict:
 
 
 # 6. TỔNG HỢP
-
 def preprocess_graph(graph: nx.MultiDiGraph) -> tuple[nx.MultiDiGraph, dict]:
     print("\n========== BẮT ĐẦU TIỀN XỬ LÝ ĐỒ THỊ ==========")
 

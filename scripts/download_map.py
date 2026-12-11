@@ -6,7 +6,7 @@ from config.settings import MAP_CENTER, MAP_DOWNLOAD_DISTANCE_M
 
 
 def main():
-    print("Starting road network download...")
+    print("Đang tải dữ liệu mạng giao thông...")
 
     graph = download_road_network(
         latitude=MAP_CENTER[0],
@@ -14,18 +14,18 @@ def main():
         dist=MAP_DOWNLOAD_DISTANCE_M
     )
 
-    print("\nDownload completed!")
-    print("Nodes:", graph.number_of_nodes())
-    print("Edges:", graph.number_of_edges())
-    print("CRS:", graph.graph.get("crs"))
+    print("Tải dữ liệu thành công!")
+    print("Số nút:", graph.number_of_nodes())
+    print("Số cạnh:", graph.number_of_edges())
+    print("Hệ toạ độ:", graph.graph.get("crs"))
 
 
     # Tạo thư mục tự động
-    ensure_project_directories
+    ensure_project_directories()
 
     # Lưu
     ox.io.save_graphml(graph, filepath=RAW_GRAPH_FILE)
-    print("\nGraph saved successfully!")
+    print("Đã lưu đồ thị thành công!")
     print("File:", RAW_GRAPH_FILE)
 
     

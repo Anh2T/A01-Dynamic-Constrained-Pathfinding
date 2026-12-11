@@ -30,6 +30,7 @@ Hệ thống hướng đến việc tìm tuyến đường có thời gian di ch
 - Ràng buộc:
   - Tổng chiều dài tuyến đường không vượt giới hạn cho phép.
   - Không đi qua những đoạn đường bị đóng.
+  - Bắt buộc đi qua một số điểm trung gian.
 - Biến động giao thông: Mô phỏng ùn tắc và sự cố bằng cách cập nhật trọng số hoặc trạng thái của các cạnh.
 
 Phiên bản đầu tiên sử dụng dữ liệu biến động mô phỏng, chưa triển khai hệ thống thu thập giao thông thời gian thực.
@@ -60,10 +61,11 @@ A01-Dynamic-Constrained-Pathfinding/
 ├── experiments/ # Thực nghiệm thuật toán  
 ├── docs/ # Tài liệu và báo cáo  
 ├── outputs/ # Lưu kết quả, bản đồ và hình ảnh  
-├── scripts/ # Chức các chương trình chạy từng giai đoạn  
+├── scripts/ # Chứa các chương trình chạy từng giai đoạn  
 │  
 ├── README.md  
 ├── requirements.txt  
+├── .gitattributes  
 └── .gitignore
 
 ## 6. Cài đặt và thiết lập môi trường
@@ -81,3 +83,22 @@ conda activate your_env
 ### 6.3 Cài đặt các thư viện trong dự án
 
 python -m pip install -r requirements.txt
+
+## 7. Kiểm thử và thực nghiệm
+
+Chạy các lệnh sau tại thư mục gốc dự án sau khi kích hoạt môi trường Conda và cài đặt `requirements.txt`.
+
+### 7.1. Tổng kiểm thử
+
+```powershell
+python -m compileall src/route_planner tests experiments
+python -m tests.run_all_tests
+```
+
+### 7.2. Thực nghiệm so sánh Dijkstra và A\*
+
+```powershell
+python -m experiments.run_routing_benchmark --pairs 10 --repeats 15 --seed 42
+```
+
+Kết quả bảng được lưu trong `outputs/tables/`, biểu đồ được lưu trong `outputs/figures/`. Phương pháp thực nghiệm và điều kiện nghiệm thu được ghi tại `docs/stage_3.8_3.9_completion.md`.

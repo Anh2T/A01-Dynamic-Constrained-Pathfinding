@@ -1,15 +1,21 @@
-# Normalize text files to LF
+
+# Mặc định: tự động nhận diện file văn bản
 * text=auto eol=lf
 
-# Python source files
+# Python
 *.py text eol=lf
 
-# Documentation and configuration
+# Tài liệu
 *.md text eol=lf
 *.txt text eol=lf
+
+# Cấu hình
 *.yml text eol=lf
 *.yaml text eol=lf
 *.json text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
 
-# GraphML files
+# Dữ liệu và kết quả
 *.graphml text eol=lf
+*.csv text eol=lf

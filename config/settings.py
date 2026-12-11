@@ -25,6 +25,8 @@ HIGHWAY_SPEEDS_KPH = {
 # Tốc độ mặc định nếu không xác định được loại đường
 FALLBACK_SPEED_KPH = 30
 
+# Tốc độ tối đa
+MAX_SPEED_KPH = 60.0
 
 # 3. GRAPH VISUALIZATION SETTINGS
 
@@ -51,3 +53,16 @@ GRAPH_EDGE_ALPHA = 0.85
 
 # Độ phân giải hình ảnh
 GRAPH_DPI = 300
+
+
+# 4. GRAPH
+
+# Thuộc tính cạnh
+REQUIRED_EDGE_ATTRIBUTES = [
+    "travel_time",
+    "length",
+    "speed_kph"
+]
+
+# Thuộc tính dùng làm trọng số tìm đường
+ROUTE_WEIGHT_ATTRIBUTE = "travel_time"

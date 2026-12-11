@@ -3,28 +3,13 @@ from pathlib import Path
 import osmnx as ox
 from src.route_planner.graph.graph_preprocessor import preprocess_graph
 from config.paths import WEIGHTED_GRAPH_FILE, PROCESSED_GRAPH_FILE, ensure_project_directories
-
-# PROJECT_ROOT = Path(__file__).resolve().parents[1]
-# OUTPUT_DIR = (PROJECT_ROOT/"data"/"processed")
-# INPUT_FILE = (OUTPUT_DIR/"nt_road_network_weighted.graphml")
-# OUTPUT_FILE = (OUTPUT_DIR/"nt_road_network_processed.graphml")
+from src.route_planner.graph.osm_loader import load_graph
 
 def main():
 
     print("========== TIỀN XỬ LÝ DỮ LIỆU GIAO THÔNG ==========")
 
-    # Kiểm tra file đầu vào
-    if not WEIGHTED_GRAPH_FILE.exists():
-        raise FileNotFoundError(f"Không tìm thấy dữ liệu đầu vào: {WEIGHTED_GRAPH_FILE}")
-
-    # Đọc đồ thị đã có trọng số
-    print("\nĐang đọc dữ liệu mạng giao thông...")
-
-    graph = ox.io.load_graphml(filepath=WEIGHTED_GRAPH_FILE)
-
-    print("Đọc dữ liệu thành công.")
-    print("Số nút:", graph.number_of_nodes())
-    print("Số cạnh:", graph.number_of_edges())
+    graph = load_graph(WEIGHTED_GRAPH_FILE)
 
     # Tiền xử lý đồ thị
     processed_graph, edge_report = preprocess_graph(graph)

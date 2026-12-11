@@ -3,23 +3,13 @@ from pathlib import Path
 import osmnx as ox
 from src.route_planner.graph.graph_weights import build_traffic_weights, analyze_weight_results
 from config.paths import RAW_GRAPH_FILE, WEIGHTED_GRAPH_FILE, ensure_project_directories
+from src.route_planner.graph.osm_loader import load_graph
 
 
 def main():
     print("========== XÂY DỰNG TRỌNG SỐ GIAO THÔNG ==========")
 
-    if not RAW_GRAPH_FILE.exists():
-        raise FileExistsError(f"Không tìm thấy dữ liệu: {RAW_GRAPH_FILE}")
-
-    print("\nĐang đọc dữ liệu mạng giao thông...")
-
-    graph = ox.io.load_graphml(filepath=RAW_GRAPH_FILE)
-
-    print("Đọc dữ liệu thành công.")
-    print("Số nút:", graph.number_of_nodes())
-    print("Số cạnh:", graph.number_of_edges())
-
-
+    graph = load_graph(RAW_GRAPH_FILE)
     print("\nĐang xây dựng tốc độ và thời gian di chuyển...")
     weighted_graph = build_traffic_weights(graph)
     analyze_weight_results(weighted_graph)

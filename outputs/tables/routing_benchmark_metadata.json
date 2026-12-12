@@ -1,0 +1,16 @@
+{
+  "thoi_diem_thuc_nghiem": "2026-12-11T00:13:03+07:00",
+  "tep_du_lieu": "nt_road_network_processed.graphml",
+  "so_nut": 618,
+  "so_canh": 1492,
+  "so_nut_scc_lon_nhat": 583,
+  "so_cap_nut": 10,
+  "so_lan_lap": 15,
+  "seed": 42,
+  "nguong_khoang_cach_m": 500.0,
+  "toc_do_toi_da_km_h": 60.0,
+  "phien_ban_python": "3.13.18",
+  "phien_ban_networkx": "3.7",
+  "phien_ban_osmnx": "2.2.0",
+  "so_mau_ket_qua": 900
+}
